@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>正在进入帮帮农智慧农业平台</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #f4f8f6; color: #173a2a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    .wrap { min-height: 100%; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+    .card { max-width: 420px; width: 100%; background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 12px 36px rgba(20, 70, 45, .10); text-align: center; }
+    h1 { font-size: 20px; margin: 0 0 10px; }
+    p { font-size: 14px; line-height: 1.7; color: #4b6659; margin: 6px 0; }
+    a { color: #0a7a48; font-weight: 600; }
+    .spinner { width: 34px; height: 34px; margin: 0 auto 18px; border: 3px solid #d9eee2; border-top-color: #0a7a48; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <script>
+    // 这个入口故意不带任何查询参数，避免聊天软件把 ?sharecode=... 截断。
+    // 由服务器脚本直接跳到 WorkBuddy 网关认可的 /app/?sharecode=... 完整路径。
+    var LINKS = {
+      host: 'https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6',
+      backup: 'https://pc-20251018bohh.tail83f79e.ts.net/app/',
+      local: 'http://localhost:9090/app/'
+    };
+    var choice = new URLSearchParams(location.search).get('go');
+    var target = LINKS[choice] || LINKS.host;
+    location.replace(target);
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="spinner"></div>
+      <h1>正在进入帮帮农智慧农业平台</h1>
+      <p>如果手机没有自动跳转，请点下面的按钮。</p>
+      <p><a id="fallback" href="https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6">点此打开云端入口</a></p>
+      <p>备用（需本机开机）：<a href="https://pc-20251018bohh.tail83f79e.ts.net/app/">固定域名入口</a></p>
+      <script>
+        document.getElementById('fallback').href = (
+          new URLSearchParams(location.search).get('go') === 'backup'
+        ) ? LINKS.backup : LINKS.host;
+      </script>
+    </div>
+  </div>
+</body>
+</html>
