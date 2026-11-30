@@ -20,7 +20,8 @@
     // 由服务器脚本直接跳到 WorkBuddy 网关认可的 /app/?sharecode=... 完整路径。
     var LINKS = {
       host: 'https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6',
-      backup: 'https://pc-20251018bohh.tail83f79e.ts.net/app/',
+      // 旧的 Tailscale 固定域名已失效（502），不再作为备用跳转。
+      cloud: 'https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6',
       local: 'http://localhost:9090/app/'
     };
     var choice = new URLSearchParams(location.search).get('go');
@@ -35,11 +36,9 @@
       <h1>正在进入帮帮农智慧农业平台</h1>
       <p>如果手机没有自动跳转，请点下面的按钮。</p>
       <p><a id="fallback" href="https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6">点此打开云端入口</a></p>
-      <p style="font-size:12px;color:#7a9186">云端入口无需本机开机，可放心分享；固定域名仅本机在线时可用，不作为分享地址。</p>
+      <p style="font-size:12px;color:#7a9186">云端入口无需本机开机，可放心分享；旧的固定备用域名已停用，不再作为分享地址。</p>
       <script>
-        document.getElementById('fallback').href = (
-          new URLSearchParams(location.search).get('go') === 'backup'
-        ) ? LINKS.backup : LINKS.host;
+        document.getElementById('fallback').href = LINKS.host;
       </script>
     </div>
   </div>
