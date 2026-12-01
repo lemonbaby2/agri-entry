@@ -1,46 +1,184 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex,nofollow">
-  <title>正在进入帮帮农智慧农业平台</title>
-  <style>
-    html, body { margin: 0; height: 100%; background: #f4f8f6; color: #173a2a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
-    .wrap { min-height: 100%; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
-    .card { max-width: 420px; width: 100%; background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 12px 36px rgba(20, 70, 45, .10); text-align: center; }
-    h1 { font-size: 20px; margin: 0 0 10px; }
-    p { font-size: 14px; line-height: 1.7; color: #4b6659; margin: 6px 0; }
-    a { color: #0a7a48; font-weight: 600; }
-    .spinner { width: 34px; height: 34px; margin: 0 auto 18px; border: 3px solid #d9eee2; border-top-color: #0a7a48; border-radius: 50%; animation: spin .8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-  </style>
-  <script>
-    // 这个入口故意不带任何查询参数，避免聊天软件把 ?sharecode=... 截断。
-    // 由服务器脚本直接跳到 WorkBuddy 网关认可的 /app/?sharecode=... 完整路径。
-    var LINKS = {
-      host: 'https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6',
-      // 旧的 Tailscale 固定域名已失效（502），不再作为备用跳转。
-      cloud: 'https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6',
-      local: 'http://localhost:9090/app/'
-    };
-    var choice = new URLSearchParams(location.search).get('go');
-    var target = LINKS[choice] || LINKS.host;
-    location.replace(target);
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a7a48">
+<meta name="description" content="帮帮农 · 慧眼农诊智慧农业平台，电脑与手机均可直接访问，含广东 21 市农田实景与农友圈。">
+<title>帮帮农 · 慧眼农诊 | 电脑手机都能打开的统一入口</title>
+<style>
+  :root {
+    --green: #0a7a48;
+    --green-2: #12a565;
+    --ink: #14352a;
+    --muted: #5b7768;
+    --line: #dfeae3;
+    --bg: #f3f9f5;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 12% -10%, #e2f6ea 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, #e8f4ff 0%, transparent 55%),
+      var(--bg);
+    padding: 22px 16px 40px;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 14px; flex: 0 0 auto;
+    background: linear-gradient(135deg, var(--green), var(--green-2));
+    color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 17px;
+    box-shadow: 0 8px 20px rgba(10, 122, 72, .28);
+  }
+  .brand h1 { font-size: 19px; margin: 0; letter-spacing: .3px; }
+  .brand p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+
+  .card {
+    margin-top: 18px; background: #fff; border: 1px solid var(--line);
+    border-radius: 18px; padding: 22px;
+    box-shadow: 0 14px 40px rgba(16, 74, 54, .08);
+  }
+  .lead { font-size: 15px; line-height: 1.75; margin: 0 0 4px; }
+  .lead b { color: var(--green); }
+  .hint { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 8px 0 0; }
+
+  .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; margin-top: 16px; align-items: start; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 50px; border: 0; border-radius: 14px;
+    font-size: 16px; font-weight: 700; color: #fff; text-decoration: none;
+    background: linear-gradient(135deg, var(--green), var(--green-2));
+    box-shadow: 0 10px 24px rgba(10, 122, 72, .26);
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .btn:active { transform: scale(.985); }
+  .btn.ghost {
+    background: #fff; color: var(--green); border: 1px solid #bfe3ce;
+    box-shadow: none; font-size: 14px; min-height: 44px; margin-top: 10px;
+  }
+  .btn-row { display: flex; flex-direction: column; }
+  .url {
+    margin-top: 12px; padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--line);
+    background: #fafdfb; font-size: 11px; color: #456; word-break: break-all; line-height: 1.6;
+  }
+  .copy-tip { font-size: 11px; color: var(--muted); margin-top: 6px; min-height: 16px; }
+
+  .qr {
+    text-align: center; border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 12px; background: #fbfefc;
+  }
+  .qr img { width: 100%; max-width: 190px; height: auto; display: block; margin: 0 auto; }
+  .qr-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .qr-tip { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+
+  .feats { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .feat {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+  }
+  .feat .n { font-size: 20px; font-weight: 800; color: var(--green); line-height: 1; }
+  .feat .t { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+  footer { margin-top: 16px; font-size: 11px; color: #8aa096; line-height: 1.8; }
+  footer a { color: var(--green); text-decoration: none; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 12px 32px; }
+    .card { padding: 16px; border-radius: 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .qr { order: -1; }
+    .qr img { max-width: 150px; }
+    .feats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .feat { padding: 10px 8px; }
+    .feat .n { font-size: 17px; }
+    .feat .t { font-size: 11px; }
+    .lead { font-size: 14px; }
+  }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <div class="spinner"></div>
-      <h1>正在进入帮帮农智慧农业平台</h1>
-      <p>如果手机没有自动跳转，请点下面的按钮。</p>
-      <p><a id="fallback" href="https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6">点此打开云端入口</a></p>
-      <p style="font-size:12px;color:#7a9186">云端入口无需本机开机，可放心分享；旧的固定备用域名已停用，不再作为分享地址。</p>
-      <script>
-        document.getElementById('fallback').href = LINKS.host;
-      </script>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">帮</div>
+    <div>
+      <h1>帮帮农 · 慧眼农诊智慧农业平台</h1>
+      <p>电脑 / 平板 / 手机统一入口 · 广东省 21 市真实农田数据</p>
     </div>
   </div>
+
+  <div class="card">
+    <p class="lead">
+      本页是<b>固定入口</b>：微信、QQ、邮件、短信里分享它都不会丢参数，
+      任何人的电脑和手机点开都能直接进入平台。
+    </p>
+
+    <div class="grid">
+      <div class="btn-row">
+        <a class="btn" id="enter" href="https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6">
+          <span>进入平台</span>
+        </a>
+        <button class="btn ghost" id="copy" type="button">复制完整链接</button>
+        <div class="url" id="urltxt">https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6</div>
+        <div class="copy-tip" id="copytip"></div>
+        <p class="hint">
+          演示账号：<b>demo / demo123456</b>（登录页也有一键体验按钮）<br>
+          管理员：<b>admin / admin123</b>；也可自行注册新账号。
+        </p>
+      </div>
+
+      <div class="qr">
+        <div class="qr-title">手机扫码直接进</div>
+        <img src="./qr-entry.svg" alt="扫码进入帮帮农平台" onerror="this.onerror=null;this.src='./qr-entry.png'">
+        <div class="qr-tip">微信 / 支付宝 / 相机扫码<br>打开后建议「添加到桌面」</div>
+      </div>
+    </div>
+
+    <div class="feats">
+      <div class="feat"><div class="n">21</div><div class="t">广东地市卫星实景</div></div>
+      <div class="feat"><div class="n">21</div><div class="t">实时气象与墒情</div></div>
+      <div class="feat"><div class="n">24h</div><div class="t">在线可访问</div></div>
+    </div>
+
+    <footer>
+      影像：Esri World Imagery｜气象：Open-Meteo（CC-BY 4.0）｜边界：DataV.GeoAtlas。
+      仅用于教学与科研演示，商业使用请替换自有影像源。<br>
+      源码：<a href="https://github.com/lemonbaby2/agri-smart-platform" target="_blank" rel="noopener">GitHub</a>
+      ·
+      <a href="https://gitee.com/li-zipeng123/agri-smart-platform" target="_blank" rel="noopener">Gitee</a>
+    </footer>
+  </div>
+</div>
+
+<script>
+  var FULL = 'https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6';
+  document.getElementById('enter').setAttribute('href', FULL);
+  document.getElementById('urltxt').textContent = FULL;
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var tip = document.getElementById('copytip');
+    var done = function () { tip.textContent = '已复制，可直接粘贴到微信发给别人'; };
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = FULL;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { tip.textContent = '请长按上方链接手动复制'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(FULL).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+</script>
 </body>
 </html>
