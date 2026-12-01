@@ -4,181 +4,289 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a7a48">
-<meta name="description" content="帮帮农 · 慧眼农诊智慧农业平台，电脑与手机均可直接访问，含广东 21 市农田实景与农友圈。">
-<title>帮帮农 · 慧眼农诊 | 电脑手机都能打开的统一入口</title>
+<meta name="description" content="帮帮农 · 慧眼农诊智慧农业平台：广东 21 市、黄埔增城 27 镇街真实农田卫星实景、实测气象与 360° 拼接验证。电脑手机均可打开。">
+<title>帮帮农 · 慧眼农诊 | 广东乡镇农田实景统一入口</title>
 <style>
-  :root {
-    --green: #0a7a48;
-    --green-2: #12a565;
-    --ink: #14352a;
-    --muted: #5b7768;
-    --line: #dfeae3;
-    --bg: #f3f9f5;
+  :root{
+    --green:#0a7a48; --green2:#12a565; --ink:#14352a; --muted:#5b7768;
+    --line:#e2ece6; --bg:#f4f8f6; --card:#fff;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; min-height: 100%; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-                 "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    color: var(--ink);
-    background:
-      radial-gradient(1200px 600px at 12% -10%, #e2f6ea 0%, transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, #e8f4ff 0%, transparent 55%),
-      var(--bg);
-    padding: 22px 16px 40px;
-    padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);background:var(--bg);font-size:14px;
   }
-  .wrap { max-width: 860px; margin: 0 auto; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .logo {
-    width: 46px; height: 46px; border-radius: 14px; flex: 0 0 auto;
-    background: linear-gradient(135deg, var(--green), var(--green-2));
-    color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 17px;
-    box-shadow: 0 8px 20px rgba(10, 122, 72, .28);
+  a{color:inherit;text-decoration:none}
+  /* 顶部：与软件一致的绿色导航条 */
+  .topbar{
+    height:58px;background:linear-gradient(100deg,#0a7a48,#12a565);color:#fff;
+    display:flex;align-items:center;gap:14px;padding:0 18px;position:sticky;top:0;z-index:9;
+    box-shadow:0 3px 16px rgba(10,122,72,.22)
   }
-  .brand h1 { font-size: 19px; margin: 0; letter-spacing: .3px; }
-  .brand p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
-
-  .card {
-    margin-top: 18px; background: #fff; border: 1px solid var(--line);
-    border-radius: 18px; padding: 22px;
-    box-shadow: 0 14px 40px rgba(16, 74, 54, .08);
+  .toplogo{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.18);
+    display:grid;place-items:center;font-weight:800;font-size:15px}
+  .toptitle{font-size:16px;font-weight:700;letter-spacing:.3px}
+  .topsub{font-size:11px;opacity:.82;margin-top:2px}
+  .topspacer{flex:1}
+  .topnav{display:flex;gap:16px;font-size:12px;opacity:.9}
+  .topbtn{background:#fff;color:var(--green);border-radius:9px;padding:8px 15px;font-weight:700;font-size:13px}
+  .layout{display:flex;max-width:1460px;margin:0 auto;min-height:calc(100vh - 58px)}
+  .side{width:194px;flex:none;background:#fff;border-right:1px solid var(--line);padding:16px 10px}
+  .side-cap{font-size:11px;color:#9aae9f;padding:6px 10px;letter-spacing:1px}
+  .side a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;color:#3e5c4c;font-size:13px;margin-bottom:2px}
+  .side a:hover{background:#eef8f2;color:var(--green)}
+  .side a.on{background:#e7f6ed;color:var(--green);font-weight:700}
+  .side .dot{width:6px;height:6px;border-radius:50%;background:#b5d3c1}
+  .side a.on .dot{background:var(--green)}
+  main{flex:1;min-width:0;padding:18px 20px 50px}
+  .crumb{color:#8aa096;font-size:12px;margin-bottom:12px}
+  .hero{
+    background:linear-gradient(120deg,#e9f6ef,#f7fbf8);border:1px solid #d7e9de;
+    border-radius:16px;padding:20px;display:grid;grid-template-columns:1fr 190px;gap:20px
   }
-  .lead { font-size: 15px; line-height: 1.75; margin: 0 0 4px; }
-  .lead b { color: var(--green); }
-  .hint { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 8px 0 0; }
-
-  .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; margin-top: 16px; align-items: start; }
-
-  .btn {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; min-height: 50px; border: 0; border-radius: 14px;
-    font-size: 16px; font-weight: 700; color: #fff; text-decoration: none;
-    background: linear-gradient(135deg, var(--green), var(--green-2));
-    box-shadow: 0 10px 24px rgba(10, 122, 72, .26);
-    transition: transform .16s ease, box-shadow .16s ease;
+  .hero h2{margin:0 0 6px;font-size:22px;color:#1c5138}
+  .hero p{margin:0 0 10px;color:#4c6759;line-height:1.75;font-size:13px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:#6b8476;font-size:11px}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:0;border-radius:12px;
+    background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;font-size:15px;font-weight:700}
+  .btn.ghost{background:#fff;color:var(--green);border:1px solid #bfe3ce;margin-top:9px;font-size:12px;min-height:36px}
+  .linkline{margin-top:10px;padding:8px 10px;background:#fff;border:1px dashed #cbded2;border-radius:8px;
+    font-size:10px;color:#557;word-break:break-all}
+  .tip{font-size:11px;color:#7e9687;margin-top:5px;min-height:15px}
+  .qr{text-align:center;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px}
+  .qr img{width:100%;max-width:150px;display:block;margin:0 auto}
+  .qr div{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 15px}
+  .kpi .n{font-size:23px;font-weight:800;color:var(--green)}
+  .kpi .l{font-size:11px;color:var(--muted);margin-top:3px}
+  .sec{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px}
+  .sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .sec-h h3{margin:0;font-size:16px;color:#1c5138}
+  .sec-h p{margin:4px 0 0;font-size:11px;color:#769082;line-height:1.6}
+  .filter{display:flex;gap:6px;flex-wrap:wrap}
+  .filter button{border:1px solid #d7e7dc;background:#f8fcf9;color:#557565;border-radius:18px;
+    padding:5px 12px;font-size:12px;cursor:pointer}
+  .filter button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:11px}
+  .card{border:1px solid #e5eee8;border-radius:12px;overflow:hidden;background:#fff}
+  .card img{width:100%;height:108px;object-fit:cover;display:block;background:#dce7e0}
+  .card .b{padding:9px 10px}
+  .card .t{font-size:13px;font-weight:700;color:#234337;display:flex;justify-content:space-between;gap:6px}
+  .card .t small{font-size:10px;color:#8aa096;font-weight:400}
+  .card .d{font-size:11px;color:#6f8577;margin-top:5px;line-height:1.55}
+  .badge{display:inline-block;font-size:10px;padding:1px 6px;border-radius:8px;background:#e8f6ed;color:#1d7a4a}
+  .badge.warn{background:#fff2e2;color:#a9631b}
+  .pano-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .pano{border:1px solid #e5eee8;border-radius:12px;overflow:hidden}
+  .pano img{width:100%;height:135px;object-fit:cover;display:block}
+  .pano .b{padding:10px}
+  .pano .b b{font-size:13px;color:#234337}
+  .pano .b p{font-size:11px;color:#6f8577;line-height:1.6;margin:5px 0 0}
+  .met{display:flex;flex-wrap:wrap;gap:5px 11px;font-size:11px;color:#688073;margin-top:7px}
+  .met b{color:#1d7a4a}
+  .vcard{border:1px solid #e5eee8;border-radius:12px;padding:11px;background:#fbfdfb}
+  .vcard b{font-size:12px;color:#234337}
+  .vcard .con{font-size:11px;color:#1d7a4a;line-height:1.6;margin:5px 0}
+  .vcard .con.weak{color:#a9631b}
+  .vcard img{width:100%;height:92px;object-fit:cover;border-radius:7px;margin-top:6px;display:block}
+  .empty{color:#9aae9f;font-size:12px;padding:16px 0}
+  footer{color:#8aa096;font-size:11px;line-height:1.9;margin-top:6px}
+  footer a{color:var(--green)}
+  @media(max-width:900px){
+    .side{display:none}.topnav{display:none}
+    main{padding:12px 12px 40px}
+    .hero{grid-template-columns:1fr;gap:12px;padding:15px}
+    .hero h2{font-size:18px}.qr{order:-1}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:1fr 1fr}
+    .card img{height:96px}
+    .sec{padding:12px}
   }
-  .btn:active { transform: scale(.985); }
-  .btn.ghost {
-    background: #fff; color: var(--green); border: 1px solid #bfe3ce;
-    box-shadow: none; font-size: 14px; min-height: 44px; margin-top: 10px;
-  }
-  .btn-row { display: flex; flex-direction: column; }
-  .url {
-    margin-top: 12px; padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--line);
-    background: #fafdfb; font-size: 11px; color: #456; word-break: break-all; line-height: 1.6;
-  }
-  .copy-tip { font-size: 11px; color: var(--muted); margin-top: 6px; min-height: 16px; }
-
-  .qr {
-    text-align: center; border: 1px solid var(--line); border-radius: 14px;
-    padding: 14px 12px; background: #fbfefc;
-  }
-  .qr img { width: 100%; max-width: 190px; height: auto; display: block; margin: 0 auto; }
-  .qr-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-  .qr-tip { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
-
-  .feats { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .feat {
-    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px;
-  }
-  .feat .n { font-size: 20px; font-weight: 800; color: var(--green); line-height: 1; }
-  .feat .t { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
-
-  footer { margin-top: 16px; font-size: 11px; color: #8aa096; line-height: 1.8; }
-  footer a { color: var(--green); text-decoration: none; }
-
-  @media (max-width: 640px) {
-    body { padding: 16px 12px 32px; }
-    .card { padding: 16px; border-radius: 16px; }
-    .grid { grid-template-columns: 1fr; }
-    .qr { order: -1; }
-    .qr img { max-width: 150px; }
-    .feats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .feat { padding: 10px 8px; }
-    .feat .n { font-size: 17px; }
-    .feat .t { font-size: 11px; }
-    .lead { font-size: 14px; }
+  @media(max-width:480px){
+    .topsub{display:none}.toptitle{font-size:14px}
+    .grid{grid-template-columns:1fr}
+    .card img{height:150px}
+    .kpi .n{font-size:19px}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand">
-    <div class="logo">帮</div>
-    <div>
-      <h1>帮帮农 · 慧眼农诊智慧农业平台</h1>
-      <p>电脑 / 平板 / 手机统一入口 · 广东省 21 市真实农田数据</p>
-    </div>
-  </div>
+<header class="topbar">
+  <div class="toplogo">帮</div>
+  <div><div class="toptitle">帮帮农 · 设施农业数字化协同系统</div><div class="topsub">公开演示入口 · 广东省农田实景数据</div></div>
+  <div class="topspacer"></div>
+  <nav class="topnav"><span>工作台</span><span>3D 数字孪生</span><span>广东农田实景</span><span>乡镇农田实景</span><span>农友圈</span></nav>
+  <a class="topbtn" href="#entry">进入平台</a>
+</header>
 
-  <div class="card">
-    <p class="lead">
-      本页是<b>固定入口</b>：微信、QQ、邮件、短信里分享它都不会丢参数，
-      任何人的电脑和手机点开都能直接进入平台。
-    </p>
+<div class="layout">
+  <aside class="side">
+    <div class="side-cap">公开数据导览</div>
+    <a href="#entry" class="on"><i class="dot"></i>平台入口</a>
+    <a href="#cities"><i class="dot"></i>广东 21 市</a>
+    <a href="#towns"><i class="dot"></i>黄埔增城镇街</a>
+    <a href="#pano"><i class="dot"></i>360° 实景</a>
+    <a href="#verify"><i class="dot"></i>拼接算法验证</a>
+    <div class="side-cap" style="margin-top:16px">数据说明</div>
+    <a href="#source"><i class="dot"></i>来源与免责</a>
+  </aside>
 
-    <div class="grid">
-      <div class="btn-row">
-        <a class="btn" id="enter" href="https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6">
-          <span>进入平台</span>
-        </a>
-        <button class="btn ghost" id="copy" type="button">复制完整链接</button>
-        <div class="url" id="urltxt">https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6</div>
-        <div class="copy-tip" id="copytip"></div>
-        <p class="hint">
-          演示账号：<b>demo / demo123456</b>（登录页也有一键体验按钮）<br>
-          管理员：<b>admin / admin123</b>；也可自行注册新账号。
+  <main>
+    <div class="crumb">首页 / 公开数据导览</div>
+
+    <section class="hero" id="entry">
+      <div>
+        <h2>广东乡镇农田实景 <span class="badge">乡镇级 · 可溯源</span></h2>
+        <p>与软件内完全一致的公开数据预览：广州 11 区、黄埔区 14 个镇街、增城区 13 个镇街，
+           每个样点配 Esri 真彩色卫星影像、Open-Meteo 实测气象和公开检索的实拍。
+           点「进入平台」登录后可看 360° 环视、3D 孪生与全部业务功能。</p>
+        <div class="meta">
+          <span>影像：Esri World Imagery</span><span>气象：Open-Meteo CC-BY 4.0</span>
+          <span>边界：DataV.GeoAtlas</span><span>地名：百度地图</span><span>照片：搜狗图片（逐条留源）</span>
+        </div>
+        <a class="btn" id="enter" style="margin-top:14px" href="https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6">进入完整平台（电脑 / 手机）</a>
+        <button class="btn ghost" id="copy" type="button">复制完整链接发给别人</button>
+        <div class="linkline" id="urltxt">https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6</div>
+        <div class="tip" id="copytip"></div>
+        <p style="font-size:11px;color:#6b8476;line-height:1.8;margin:8px 0 0">
+          演示账号 <b>demo / demo123456</b>（登录页可一键体验）；管理员 <b>admin / admin123</b>；也可自行注册。
         </p>
       </div>
-
       <div class="qr">
-        <div class="qr-title">手机扫码直接进</div>
+        <div style="font-weight:700;margin-bottom:7px">手机扫码进</div>
         <img src="./qr-entry.svg" alt="扫码进入帮帮农平台" onerror="this.onerror=null;this.src='./qr-entry.png'">
-        <div class="qr-tip">微信 / 支付宝 / 相机扫码<br>打开后建议「添加到桌面」</div>
+        <div>微信 / 支付宝 / 相机扫码<br>打开后建议「添加到桌面」</div>
       </div>
+    </section>
+
+    <div class="kpis">
+      <div class="kpi"><div class="n" id="k-towns">—</div><div class="l">镇街代表点</div></div>
+      <div class="kpi"><div class="n" id="k-cities">—</div><div class="l">广东地市实景</div></div>
+      <div class="kpi"><div class="n" id="k-photos">—</div><div class="l">真实地面照片</div></div>
+      <div class="kpi"><div class="n" id="k-pano">—</div><div class="l">360° 实景</div></div>
+      <div class="kpi"><div class="n" id="k-green">—</div><div class="l">平均影像绿度</div></div>
     </div>
 
-    <div class="feats">
-      <div class="feat"><div class="n">21</div><div class="t">广东地市卫星实景</div></div>
-      <div class="feat"><div class="n">21</div><div class="t">实时气象与墒情</div></div>
-      <div class="feat"><div class="n">24h</div><div class="t">在线可访问</div></div>
-    </div>
+    <section class="sec" id="cities">
+      <div class="sec-h">
+        <div><h3>广东 21 市卫星实景</h3><p>每市中心约 0.2°×0.2° 的 Esri 真彩色影像 + 同一时刻实测气象；不写无出处的面积与产量。</p></div>
+      </div>
+      <div class="grid" id="cityGrid"><div class="empty">正在载入地市数据…</div></div>
+    </section>
 
-    <footer>
-      影像：Esri World Imagery｜气象：Open-Meteo（CC-BY 4.0）｜边界：DataV.GeoAtlas。
-      仅用于教学与科研演示，商业使用请替换自有影像源。<br>
-      源码：<a href="https://github.com/lemonbaby2/agri-smart-platform" target="_blank" rel="noopener">GitHub</a>
-      ·
-      <a href="https://gitee.com/li-zipeng123/agri-smart-platform" target="_blank" rel="noopener">Gitee</a>
-    </footer>
-  </div>
+    <section class="sec" id="towns">
+      <div class="sec-h">
+        <div><h3>黄埔区 / 增城区 27 镇街</h3><p>影像绿度自动定位农田样点，逐镇街留样点坐标、绿度/水体判读与实测气象。</p></div>
+        <div class="filter" id="townFilter">
+          <button class="on" data-d="">全部</button><button data-d="黄埔区">黄埔区</button><button data-d="增城区">增城区</button>
+        </div>
+      </div>
+      <div class="grid" id="townGrid"><div class="empty">正在载入镇街数据…</div></div>
+    </section>
+
+    <section class="sec" id="pano">
+      <div class="sec-h"><div><h3>360° 真实场景</h3><p>卫星瓦片极坐标球幕与真实地面照片羽化环视；软件内可拖动、触屏、缩放。</p></div></div>
+      <div class="pano-grid" id="panoGrid"><div class="empty">正在载入全景…</div></div>
+    </section>
+
+    <section class="sec" id="verify">
+      <div class="sec-h"><div><h3>投影拼接视觉算法验证</h3><p>SIFT + BFMatcher + RANSAC 单应矩阵 + 羽化融合，逐案给出内点率、重投影误差与覆盖率。</p></div></div>
+      <div class="pano-grid" id="verifyGrid"><div class="empty">正在载入验证指标…</div></div>
+    </section>
+
+    <section class="sec" id="source">
+      <div class="sec-h"><div><h3>数据来源与免责说明</h3></div></div>
+      <footer>
+        影像：Esri, Maxar, Earthstar Geographics, and the GIS User Community（非商业教学演示需保留署名）。<br>
+        气象：Open-Meteo Forecast API，CC-BY 4.0；行政边界：DataV.GeoAtlas；地名核验：百度地图地名联想。<br>
+        地面照片：搜狗图片开放检索，标题与来源页逐条留痕，版权归原作者；Google Maps / Wikimedia / OSM Overpass 在当前网络不可达，未取数、未编造。<br>
+        乡镇耕地面积、产量、权属未取得可复核官方数据，全部留空；影像绿度仅为判读指标，不是法定耕地认定。<br>
+        源码：<a href="https://github.com/lemonbaby2/agri-smart-platform" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://gitee.com/li-zipeng123/agri-smart-platform" target="_blank" rel="noopener">Gitee</a>
+      </footer>
+    </section>
+  </main>
 </div>
 
 <script>
-  var FULL = 'https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6';
-  document.getElementById('enter').setAttribute('href', FULL);
-  document.getElementById('urltxt').textContent = FULL;
+var FULL = 'https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6';
+document.getElementById('enter').href = FULL;
+document.getElementById('urltxt').textContent = FULL;
+document.getElementById('copy').addEventListener('click', function () {
+  var tip = document.getElementById('copytip');
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=FULL; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy');tip.textContent='已复制，可直接粘贴到微信发给别人';}
+    catch(e){tip.textContent='请长按上方链接手动复制';}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(FULL).then(function(){tip.textContent='已复制，可直接粘贴到微信发给别人';},fallback);}else{fallback();}
+});
 
-  document.getElementById('copy').addEventListener('click', function () {
-    var tip = document.getElementById('copytip');
-    var done = function () { tip.textContent = '已复制，可直接粘贴到微信发给别人'; };
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = FULL;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { tip.textContent = '请长按上方链接手动复制'; }
-      document.body.removeChild(ta);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(FULL).then(done, fallback);
-    } else {
-      fallback();
-    }
-  });
+function rel(p){return (p||'').replace(/^\//, './');}
+function fmt(v,d){var n=Number(v);return isNaN(n)?'—':(d?n.toFixed(d):(Number.isInteger(n)?n:n.toFixed(1)));}
+function pct(v){var n=Number(v);return isNaN(n)?'0%':Math.round(n*100)+'%';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+var townData = [], cityData = [];
+fetch('./guangdong/field_evidence.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+  cityData=d.cities||[];
+  document.getElementById('k-cities').textContent=cityData.length;
+  document.getElementById('cityGrid').innerHTML=cityData.map(function(c){
+    return '<div class="card"><img loading="lazy" src="'+rel(c.image)+'" alt="'+esc(c.name)+'卫星实景">'+
+      '<div class="b"><div class="t"><span>'+esc(c.name)+'</span><small>'+esc(c.adcode)+'</small></div>'+
+      '<div class="d">'+fmt(c.weather.temperature)+'℃ · '+fmt(c.weather.humidity)+'% RH · '+esc(c.weather.weatherText||'')+'</div>'+
+      '<div class="d">土壤 '+fmt(c.weather.soilMoisture,3)+' m³/m³</div></div></div>';
+  }).join('');
+}).catch(function(){document.getElementById('cityGrid').innerHTML='<div class="empty">地市数据暂不可用</div>';});
+
+fetch('./township/township_evidence.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+  townData=d.townships||[];
+  var photos=townData.reduce(function(n,t){return n+(t.photos||[]).length;},0)+((d.college&&d.college.sample&&d.college.sample.photos)||[]).length;
+  var gs=townData.map(function(t){return Number(t.sample.green);}).filter(function(v){return !isNaN(v);});
+  document.getElementById('k-towns').textContent=townData.length;
+  document.getElementById('k-photos').textContent=photos;
+  document.getElementById('k-green').textContent=gs.length?Math.round(gs.reduce(function(a,b){return a+b;},0)/gs.length*100)+'%':'—';
+  renderTowns('');
+  var panos=d.panoramas||[];
+  document.getElementById('k-pano').textContent=panos.length;
+  document.getElementById('panoGrid').innerHTML=panos.map(function(p){
+    var img=(d.panoramas||[]).length&&p.image?rel(p.image.replace('/app','')):'';
+    return '<div class="pano"><img loading="lazy" src="'+img+'" alt="'+esc(p.title)+'"><div class="b"><b>'+esc(p.title)+'</b>'+
+      '<p>'+esc(p.district)+' '+esc(p.town)+' · '+esc(p.note||'')+'</p></div></div>';
+  }).join('');
+}).catch(function(){document.getElementById('townGrid').innerHTML='<div class="empty">镇街数据暂不可用</div>';});
+
+function renderTowns(district){
+  var arr=townData.filter(function(t){return !district||t.district===district;});
+  document.getElementById('townGrid').innerHTML=arr.map(function(t){
+    var s=t.sample||{},w=t.weather||{};
+    return '<div class="card"><img loading="lazy" src="'+rel(t.image)+'" alt="'+esc(t.name)+'农田卫星实景">'+
+      '<div class="b"><div class="t"><span>'+esc(t.name)+'</span><small>'+esc(t.district)+'</small></div>'+
+      '<div class="d">样点 '+fmt(s.lat,3)+', '+fmt(s.lng,3)+' · 偏离 '+fmt(s.offsetKm,1)+'km</div>'+
+      '<div class="d">绿度 <b>'+pct(s.green)+'</b> · 水体 '+pct(s.water)+' · '+fmt(w.temperature)+'℃</div>'+
+      '<span class="badge'+(t.photos&&t.photos.length?'':' warn')+'">'+
+      (t.photos&&t.photos.length?('实拍 '+t.photos.length+' 张'):'暂无实拍')+'</span></div></div>';
+  }).join('');
+}
+document.getElementById('townFilter').addEventListener('click',function(e){
+  if(e.target.tagName!=='BUTTON')return;
+  [].forEach.call(this.querySelectorAll('button'),function(b){b.classList.remove('on');});
+  e.target.classList.add('on');renderTowns(e.target.getAttribute('data-d'));
+});
+
+fetch('./panorama/stitch_validation.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+  document.getElementById('verifyGrid').innerHTML=(d.cases||[]).filter(function(c){return c.metrics;}).map(function(c){
+    var m=c.metrics;
+    return '<div class="vcard"><b>'+esc(c.title)+'</b><div class="con'+(c.usableForMetric===false?' weak':'')+'">'+esc(c.conclusion)+'</div>'+
+      '<div class="met"><span>内点率 <b>'+pct(m.inlierRatio)+'</b></span><span>重投影 <b>'+fmt(m.reprojectionRmsePx,2)+'px</b></span>'+
+      '<span>内点 <b>'+m.inliers+'</b></span><span>覆盖率 <b>'+pct(m.overlapCoverage)+'</b></span></div>'+
+      (c.image?'<img loading="lazy" src="'+rel(c.image)+'" alt="拼接结果">':'')+'</div>';
+  }).join('');
+}).catch(function(){document.getElementById('verifyGrid').innerHTML='<div class="empty">验证数据暂不可用</div>';});
 </script>
 </body>
 </html>
